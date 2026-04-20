@@ -5,7 +5,7 @@ import 'package:base_project/common/resources/color_manager.dart';
 import 'package:base_project/common/resources/values_manager.dart';
 import 'package:base_project/common/resources/styles_manager.dart';
 
-class DateBarWidget extends StatefulWidget{
+class DateBarWidget extends StatefulWidget {
   final Function(String dateTime, String dayNumber) onDateSelected;
   const DateBarWidget({super.key, required this.onDateSelected});
 
@@ -42,27 +42,44 @@ class DateBarWidgetState extends State<DateBarWidget>
 
     final String todayFormatted = today.toString().split(" ")[0].trim();
     log("Initial request for: $todayFormatted");
-    widget.onDateSelected(todayFormatted, (dates[0]["weekday"]).toString().split("**")[1]);
+    widget.onDateSelected(
+      todayFormatted,
+      (dates[0]["weekday"]).toString().split("**")[1],
+    );
   }
 
   String _getWeekdayName(int weekday) {
     const weekdaysAr = [
-      "الإثنين" "**3",
-      "الثلاثاء" "**4",
-      "الأربعاء"  "**5",
-      "الخميس"  "**6",
-      "الجمعة"  "**7",
-      "السبت"  "**1",
-      "الأحد"  "**2",
+      "الإثنين"
+          "**3",
+      "الثلاثاء"
+          "**4",
+      "الأربعاء"
+          "**5",
+      "الخميس"
+          "**6",
+      "الجمعة"
+          "**7",
+      "السبت"
+          "**1",
+      "الأحد"
+          "**2",
     ];
     const weekdaysEn = [
-      "Monday"  "**3",
-      "Tuesday"  "**4",
-      "Wednesday"  "**5",
-      "Thursday"  "**6",
-      "Friday"  "**7",
-      "Saturday"  "**1",
-      "Sunday"  "**2",
+      "Monday"
+          "**3",
+      "Tuesday"
+          "**4",
+      "Wednesday"
+          "**5",
+      "Thursday"
+          "**6",
+      "Friday"
+          "**7",
+      "Saturday"
+          "**1",
+      "Sunday"
+          "**2",
     ];
     return language == "en" ? weekdaysEn[weekday - 1] : weekdaysAr[weekday - 1];
   }
@@ -80,16 +97,13 @@ class DateBarWidgetState extends State<DateBarWidget>
       tabAlignment: TabAlignment.center,
       indicatorSize: TabBarIndicatorSize.tab,
       indicatorWeight: 3.h,
-      padding: EdgeInsets.only(top: 5.h,bottom: 1.5.h),
+      padding: EdgeInsets.only(top: 5.h, bottom: 1.5.h),
       controller: _tabController,
       isScrollable: true,
       labelColor: ColorManager.white,
-      unselectedLabelColor: ColorManager.white.withOpacity(0.5),
+      unselectedLabelColor: ColorManager.white.withValues(alpha: 0.5),
       indicatorColor: ColorManager.white,
-      labelStyle: getMediumStyle(
-        fontSize: 14.sp,
-        color: ColorManager.white,
-      ),
+      labelStyle: getMediumStyle(fontSize: 14.sp, color: ColorManager.white),
       tabs: dates.map((date) {
         return Tab(
           child: Column(
@@ -103,7 +117,9 @@ class DateBarWidgetState extends State<DateBarWidget>
       }).toList(),
       onTap: (index) {
         final String selectedDate = dates[index]["fullDate"]!;
-        final String selectedDay = (dates[index]["weekday"]!).toString().split("**")[1];
+        final String selectedDay = (dates[index]["weekday"]!).toString().split(
+          "**",
+        )[1];
         widget.onDateSelected(selectedDate, selectedDay);
       },
     );

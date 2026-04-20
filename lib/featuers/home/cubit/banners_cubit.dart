@@ -14,7 +14,13 @@ class BannersCubit extends Cubit<BaseState<BannersModel>> {
       fromJson: BannersModel.fromJson,
     );
     result.fold(
-      (failure) => emit(state.copyWith(status: Status.failure, failure: failure, errorMessage: failure.message,),),
+      (failure) => emit(
+        state.copyWith(
+          status: Status.failure,
+          failure: failure,
+          errorMessage: failure.message,
+        ),
+      ),
       (success) => emit(state.copyWith(status: Status.success, data: success)),
     );
   }

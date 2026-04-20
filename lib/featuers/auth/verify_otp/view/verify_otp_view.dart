@@ -35,7 +35,7 @@ class VerifyOtpView extends StatefulWidget {
 }
 
 class _VerifyOtpViewState extends State<VerifyOtpView> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  // final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _pinController = TextEditingController();
   late VerifyOtpCubit _verifyOtpCubit;
   late ResendOtpCubit _resendOtpCubit;
@@ -105,7 +105,7 @@ class _VerifyOtpViewState extends State<VerifyOtpView> {
                   _buildOtpField(context),
                   SizedBox(height: 20.h),
                   _buildVerifyListener(),
-              ],
+                ],
               ),
             ),
           );
@@ -163,10 +163,7 @@ class _VerifyOtpViewState extends State<VerifyOtpView> {
       textStyle: getMediumStyle(fontSize: 20.sp, color: ColorManager.primary),
       decoration: BoxDecoration(
         color: ColorManager.white,
-        border: Border.all(
-          color: ColorManager.greyBorder,
-          width: 1.5,
-        ),
+        border: Border.all(color: ColorManager.greyBorder, width: 1.5),
         borderRadius: BorderRadius.circular(14.r),
         boxShadow: [
           BoxShadow(
@@ -192,7 +189,9 @@ class _VerifyOtpViewState extends State<VerifyOtpView> {
     final submittedPinTheme = defaultPinTheme.copyWith(
       decoration: defaultPinTheme.decoration!.copyWith(
         color: ColorManager.fillColor,
-        border: Border.all(color: ColorManager.successGreen.withValues(alpha: 0.5)),
+        border: Border.all(
+          color: ColorManager.successGreen.withValues(alpha: 0.5),
+        ),
       ),
     );
 
@@ -238,7 +237,8 @@ class _VerifyOtpViewState extends State<VerifyOtpView> {
           if (widget.isForgetPassword) {
             context.push(
               AppRouters.resetPassword,
-              extra: {'email': widget.phone,
+              extra: {
+                'email': widget.phone,
                 // 'otp': _otp,
               },
             );
@@ -269,7 +269,9 @@ class _VerifyOtpViewState extends State<VerifyOtpView> {
           },
           builder: (context, resendState) {
             return _buildResendSection(
-              isLoading: resendState.status == Status.loading || verifyState.status == Status.loading,
+              isLoading:
+                  resendState.status == Status.loading ||
+                  verifyState.status == Status.loading,
             );
           },
         );
@@ -286,12 +288,15 @@ class _VerifyOtpViewState extends State<VerifyOtpView> {
                 onTap: isLoading
                     ? null
                     : () => _resendOtpCubit.resendOtp(
-                          widget.phone,
-                          widget.isForgetPassword,
-                        ),
+                        widget.phone,
+                        widget.isForgetPassword,
+                      ),
                 borderRadius: BorderRadius.circular(20.r),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 8.h,
+                  ),
                   child: isLoading
                       ? SizedBox(
                           width: 20.w,

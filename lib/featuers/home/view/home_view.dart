@@ -25,6 +25,20 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  late final BannersCubit _bannersCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _bannersCubit = BannersCubit()..getBanners();
+  }
+
+  @override
+  void dispose() {
+    _bannersCubit.close();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Builder(
@@ -34,32 +48,26 @@ class _HomeViewState extends State<HomeView> {
             withLeading: false,
             titleWidget: _appBar(),
             elevation: 2,
-            height: MediaQuery.sizeOf(context).height*.09,
+            height: MediaQuery.sizeOf(context).height * .09,
           ),
           body: ListView(
-            padding: EdgeInsets.only(bottom: 4.h,top: 4.h),
+            padding: EdgeInsets.only(bottom: 4.h, top: 4.h),
             physics: const ClampingScrollPhysics(),
             children: [
               _banners(),
-              SizedBox(height: 8.h,),
+              SizedBox(height: 8.h),
             ],
           ),
         );
-      }
+      },
     );
   }
 
-  _appBar(){
-    return Row(
-      children: [
-        _logo(),
-        Spacer(),
-        _notificationButton(),
-      ],
-    );
+  _appBar() {
+    return Row(children: [_logo(), Spacer(), _notificationButton()]);
   }
 
-  _logo(){
+  _logo() {
     final userImage = instance<AppPreferences>().getUserImage();
 
     return Stack(
@@ -87,21 +95,15 @@ class _HomeViewState extends State<HomeView> {
               ],
             ),
             child: Text(
-             "${AppStrings.hello.tr()} ... ${instance<AppPreferences>().getUserName()}",
-              style: getBoldStyle(
-                fontSize: 12.sp,
-                color: ColorManager.white,
-              ),
+              "${AppStrings.hello.tr()} ... ${instance<AppPreferences>().getUserName()}",
+              style: getBoldStyle(fontSize: 12.sp, color: ColorManager.white),
             ),
           ),
         ),
         Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(
-              color: ColorManager.primary,
-              width: 3.5.w,
-            ),
+            border: Border.all(color: ColorManager.primary, width: 3.5.w),
           ),
           child: CircleAvatar(
             radius: 25.r,
@@ -110,11 +112,7 @@ class _HomeViewState extends State<HomeView> {
                 ? null
                 : NetworkImage(userImage) as ImageProvider,
             child: userImage == null
-                ? Image.asset(
-              ImageAssets.logo,
-              width: 30.w,
-              height: 30.w,
-            )
+                ? Image.asset(ImageAssets.logo, width: 30.w, height: 30.w)
                 : null,
           ),
         ),
@@ -122,7 +120,7 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  _notificationButton(){
+  _notificationButton() {
     return InkWell(
       onTap: () {
         context.push(AppRouters.notifications);
@@ -135,10 +133,7 @@ class _HomeViewState extends State<HomeView> {
             decoration: BoxDecoration(
               color: ColorManager.white,
               shape: BoxShape.circle,
-              border: Border.all(
-                color: ColorManager.greyBorder,
-                width: 1.2,
-              ),
+              border: Border.all(color: ColorManager.greyBorder, width: 1.2),
               boxShadow: [
                 BoxShadow(
                   color: ColorManager.black.withValues(alpha: 0.04),
@@ -166,10 +161,7 @@ class _HomeViewState extends State<HomeView> {
               decoration: BoxDecoration(
                 color: ColorManager.red,
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: ColorManager.white,
-                  width: 1.5,
-                ),
+                border: Border.all(color: ColorManager.white, width: 1.5),
                 boxShadow: [
                   BoxShadow(
                     color: ColorManager.red.withValues(alpha: 0.4),
@@ -186,10 +178,8 @@ class _HomeViewState extends State<HomeView> {
   }
 
   _banners() {
-    return BlocProvider(
-      create: (context) =>
-      BannersCubit()
-        ..getBanners(),
+    return BlocProvider.value(
+      value: _bannersCubit,
       child: BlocBuilder<BannersCubit, BaseState<BannersModel>>(
         builder: (context, state) {
           return DefaultBannerWidget<BannerModel>(
