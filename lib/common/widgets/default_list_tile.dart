@@ -26,23 +26,29 @@ class DefaultListTile extends StatefulWidget {
   final TextAlign? subTitleTextAlign;
   final TextAlign? titleTextAlign;
 
-  const DefaultListTile(
-      {super.key,
-      this.iconPath,
-      required this.title,
-      this.actionButtonText = '',
-      this.actionButtonOnPressed,
-      this.titleStyle,
-      this.onTap,
-      this.actionIconSize,
-      this.withUnderLine = false,
-      this.withTrailing = true,
-      this.tileColor,
-      this.fromNetwork = false,
-      this.itemsColor,
-      this.isLoading = false,
-        this.subTitle,
-        this.subTitleStyle, this.subTitleColor, this.borderColor, this.withBorder = false, this.subTitleTextAlign, this.titleTextAlign});
+  const DefaultListTile({
+    super.key,
+    this.iconPath,
+    required this.title,
+    this.actionButtonText = '',
+    this.actionButtonOnPressed,
+    this.titleStyle,
+    this.onTap,
+    this.actionIconSize,
+    this.withUnderLine = false,
+    this.withTrailing = true,
+    this.tileColor,
+    this.fromNetwork = false,
+    this.itemsColor,
+    this.isLoading = false,
+    this.subTitle,
+    this.subTitleStyle,
+    this.subTitleColor,
+    this.borderColor,
+    this.withBorder = false,
+    this.subTitleTextAlign,
+    this.titleTextAlign,
+  });
 
   @override
   State<DefaultListTile> createState() => _DefaultListTileState();
@@ -52,10 +58,15 @@ class _DefaultListTileState extends State<DefaultListTile> {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      shape: !widget.withBorder ? null : RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(50.r),
-        side: BorderSide(color: widget.borderColor??ColorManager.greyBorder, width: 1.w),
-      ),
+      shape: !widget.withBorder
+          ? null
+          : RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(50.r),
+              side: BorderSide(
+                color: widget.borderColor ?? ColorManager.greyBorder,
+                width: 1.w,
+              ),
+            ),
       contentPadding: EdgeInsets.zero,
       onTap: widget.onTap,
       tileColor: widget.tileColor,
@@ -73,7 +84,10 @@ class _DefaultListTileState extends State<DefaultListTile> {
               widget.iconPath ?? '',
               height: 20.w,
               width: 20.w,
-              color: widget.itemsColor,
+              colorFilter: ColorFilter.mode(
+                widget.itemsColor!,
+                BlendMode.srcIn,
+              ),
               errorBuilder: (context, error, stackTrace) => CircleAvatar(
                 backgroundColor: ColorManager.green.withValues(alpha: .3),
                 radius: 15.sp,
@@ -85,22 +99,29 @@ class _DefaultListTileState extends State<DefaultListTile> {
       horizontalTitleGap: 10.w,
       title: Text(
         widget.title,
-        style: widget.titleStyle ??
+        style:
+            widget.titleStyle ??
             getRegularStyle(
-                fontSize: 13.sp,
-                color: widget.itemsColor ?? ColorManager.black.withValues(alpha: .7),
+              fontSize: 13.sp,
+              color:
+                  widget.itemsColor ?? ColorManager.black.withValues(alpha: .7),
             ),
         textAlign: widget.titleTextAlign,
       ),
-      subtitle: widget.subTitle == null ? null : Text(
-        widget.subTitle!,
-        style: widget.subTitleStyle ??
-            getRegularStyle(
-                fontSize: 13.sp,
-                color: widget.subTitleColor ?? ColorManager.greyTextColor.withValues(alpha: .7),
+      subtitle: widget.subTitle == null
+          ? null
+          : Text(
+              widget.subTitle!,
+              style:
+                  widget.subTitleStyle ??
+                  getRegularStyle(
+                    fontSize: 13.sp,
+                    color:
+                        widget.subTitleColor ??
+                        ColorManager.greyTextColor.withValues(alpha: .7),
+                  ),
+              textAlign: widget.subTitleTextAlign,
             ),
-        textAlign: widget.subTitleTextAlign,
-      ),
       trailing: _getTrailingWidget(),
     );
   }
@@ -108,28 +129,36 @@ class _DefaultListTileState extends State<DefaultListTile> {
   _getTrailingWidget() {
     if (widget.isLoading) {
       return SizedBox(
-          height: 20.w,
-          width: 20.w,
-          child: Center(
-              child: CircularProgressIndicator(
+        height: 20.w,
+        width: 20.w,
+        child: Center(
+          child: CircularProgressIndicator(
             color: widget.itemsColor ?? ColorManager.primary,
-          )));
+          ),
+        ),
+      );
     }
     if (!widget.withTrailing) {
       return null;
     } else if (widget.actionButtonText.isNotEmpty) {
       return TextButton(
-          style: TextButton.styleFrom(
-            padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.h),
-            textStyle:
-                TextStyle(decoration: widget.withUnderLine ? TextDecoration.underline : null),
-            minimumSize: const Size(0, 0),
+        style: TextButton.styleFrom(
+          padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.h),
+          textStyle: TextStyle(
+            decoration: widget.withUnderLine ? TextDecoration.underline : null,
           ),
-          onPressed: widget.actionButtonOnPressed,
-          child: Text(
-            widget.actionButtonText,
-            style: getBoldStyle(fontSize: 15.sp, color: ColorManager.primary, height: 1.5.h),
-          ));
+          minimumSize: const Size(0, 0),
+        ),
+        onPressed: widget.actionButtonOnPressed,
+        child: Text(
+          widget.actionButtonText,
+          style: getBoldStyle(
+            fontSize: 15.sp,
+            color: ColorManager.primary,
+            height: 1.5.h,
+          ),
+        ),
+      );
     } else {
       return Icon(
         Icons.arrow_forward_ios_outlined,

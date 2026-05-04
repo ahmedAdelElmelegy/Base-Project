@@ -1,4 +1,3 @@
-
 import 'package:base_project/common/resources/color_manager.dart';
 import 'package:base_project/common/resources/styles_manager.dart';
 import 'package:flutter/material.dart';
@@ -20,8 +19,8 @@ class DefaultButtonWidget extends StatelessWidget {
   final String svgPath;
   final Color? color;
   final Color? underLineColor;
-  final Color ?textColor ;
-  final Color ?iconColor ;
+  final Color? textColor;
+  final Color? iconColor;
   final Color? borderColor;
   final double? radius;
   final double? iconSize;
@@ -38,42 +37,43 @@ class DefaultButtonWidget extends StatelessWidget {
   final Color? overlayColor;
   final Color? loadingColor;
 
+  const DefaultButtonWidget({
+    super.key,
+    this.onPressed,
+    this.text = '',
+    this.width = double.infinity,
+    this.withBorder = false,
+    this.isIcon = false,
+    this.svgPath = '',
+    this.color,
+    this.isText = true,
+    this.height,
+    this.textColor,
+    this.iconColor,
+    this.radius,
+    this.horizontalPadding,
+    this.verticalPadding,
+    this.borderColor,
+    this.isUnderLine = false,
+    this.fontSize,
+    this.underLineColor,
+    this.iconSize,
+    this.textFirst = false,
+    this.textStyle,
+    this.isLoading = false,
+    this.isTextCenter = true,
+    this.textHeight,
+    this.verticalWidget,
+    this.child,
+    this.elevation,
+    this.iconBuilder,
+    this.isExpanded = true,
+    this.overlayColor,
+    this.loadingColor,
+  });
 
-  const DefaultButtonWidget(
-      {super.key,
-        this.onPressed,
-        this.text = '',
-        this.width = double.infinity,
-        this.withBorder = false,
-        this.isIcon = false,
-        this.svgPath = '',
-        this.color, this.isText = true,
-        this.height,
-        this.textColor,
-        this.iconColor,
-        this.radius,
-        this.horizontalPadding,
-        this.verticalPadding,
-        this.borderColor,
-        this.isUnderLine = false,
-        this.fontSize,
-        this.underLineColor,
-        this.iconSize,
-        this.textFirst = false,
-        this.textStyle,
-        this.isLoading = false,
-        this.isTextCenter = true,
-        this.textHeight,
-        this.verticalWidget,
-        this.child,
-        this.elevation,
-        this.iconBuilder,
-        this.isExpanded = true,
-        this.overlayColor,
-        this.loadingColor,
-      });
-
-  const DefaultButtonWidget.arrowIcon({super.key,
+  const DefaultButtonWidget.arrowIcon({
+    super.key,
     this.onPressed,
     this.text = '',
     this.width = double.infinity,
@@ -99,86 +99,111 @@ class DefaultButtonWidget extends StatelessWidget {
     this.isExpanded = true,
     this.overlayColor,
     this.loadingColor,
-  }) :
-        iconBuilder = const CircleAvatar(
-          radius: 20,
-          backgroundColor: ColorManager.white,
-          child: Icon(Icons.arrow_forward),
-        ),
-        isIcon = true,
-        isText = true,
-        textFirst = true,
-        verticalPadding = 5,
-        horizontalPadding = 5;
-
+  }) : iconBuilder = const CircleAvatar(
+         radius: 20,
+         backgroundColor: ColorManager.white,
+         child: Icon(Icons.arrow_forward),
+       ),
+       isIcon = true,
+       isText = true,
+       textFirst = true,
+       verticalPadding = 5,
+       horizontalPadding = 5;
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: isLoading ? null : onPressed,
       style: ButtonStyle(
-        shape: WidgetStatePropertyAll( isIcon && !isText ? const CircleBorder() :
-        !isUnderLine ? RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(radius??12.sp),
-        ) : LinearBorder.bottom(side: BorderSide(color: underLineColor??ColorManager.grey)),
+        shape: WidgetStatePropertyAll(
+          isIcon && !isText
+              ? const CircleBorder()
+              : !isUnderLine
+              ? RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(radius ?? 12.sp),
+                )
+              : LinearBorder.bottom(
+                  side: BorderSide(color: underLineColor ?? ColorManager.grey),
+                ),
         ),
-        padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: verticalPadding??8.h,horizontal: horizontalPadding??10.w)),
-        overlayColor: WidgetStatePropertyAll(overlayColor??(withBorder
-            ? ColorManager.primary.withOpacity(.1)
-            : ColorManager.white.withOpacity(.3)),
+        padding: WidgetStatePropertyAll(
+          EdgeInsets.symmetric(
+            vertical: verticalPadding ?? 8.h,
+            horizontal: horizontalPadding ?? 10.w,
+          ),
+        ),
+        overlayColor: WidgetStatePropertyAll(
+          overlayColor ??
+              (withBorder
+                  ? ColorManager.primary.withValues(alpha: 0.1)
+                  : ColorManager.white.withValues(alpha: 0.3)),
         ),
         // minimumSize: horizontalPadding == null && !isIcon ? WidgetStatePropertyAll(Size(double.infinity,40.h)) : null,
-        backgroundColor: WidgetStateProperty.all(isLoading ? ColorManager.greyBorder : color ?? Colors.transparent),
+        backgroundColor: WidgetStateProperty.all(
+          isLoading ? ColorManager.greyBorder : color ?? Colors.transparent,
+        ),
         shadowColor: WidgetStateProperty.all(Colors.grey.shade100),
         side: withBorder
-            ? WidgetStatePropertyAll(BorderSide(color: borderColor??ColorManager.green))
+            ? WidgetStatePropertyAll(
+                BorderSide(color: borderColor ?? ColorManager.green),
+              )
             : null,
         elevation: WidgetStatePropertyAll(isLoading ? 0 : elevation ?? 3),
       ),
-      child: child??Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if(verticalWidget != null)
-            verticalWidget!,
-          Row(
+      child:
+          child ??
+          Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if(isIcon && !textFirst)
-                _svgIcon(),
-              if(isIcon && isText)
-                SizedBox(width: 10.w,),
-              if(isText)
-                isLoading? SizedBox(
-                    height: 20.w,
-                    width: 20.w,
-                    child: Center(child: CircularProgressIndicator(color: loadingColor??Colors.white,),)) : Flexible(
-                  fit: isExpanded ? FlexFit.tight : FlexFit. loose,
-                  child: Text(
-                    text,
-                    textAlign: isTextCenter ? TextAlign.center : null,
-                    style: textStyle??getBoldStyle(fontSize: fontSize??13.sp, color: textColor??ColorManager.primary,height: textHeight),
-                  ),
-                ),
-              if(isIcon && textFirst)
-                SizedBox(width: 10.w,),
-              if(isIcon && textFirst)
-                _svgIcon(),
+              if (verticalWidget != null) verticalWidget!,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (isIcon && !textFirst) _svgIcon(),
+                  if (isIcon && isText) SizedBox(width: 10.w),
+                  if (isText)
+                    isLoading
+                        ? SizedBox(
+                            height: 20.w,
+                            width: 20.w,
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: loadingColor ?? Colors.white,
+                              ),
+                            ),
+                          )
+                        : Flexible(
+                            fit: isExpanded ? FlexFit.tight : FlexFit.loose,
+                            child: Text(
+                              text,
+                              textAlign: isTextCenter ? TextAlign.center : null,
+                              style:
+                                  textStyle ??
+                                  getBoldStyle(
+                                    fontSize: fontSize ?? 13.sp,
+                                    color: textColor ?? ColorManager.primary,
+                                    height: textHeight,
+                                  ),
+                            ),
+                          ),
+                  if (isIcon && textFirst) SizedBox(width: 10.w),
+                  if (isIcon && textFirst) _svgIcon(),
+                ],
+              ),
             ],
           ),
-        ],
-      ),
     );
   }
 
-  Widget _svgIcon(){
-    return iconBuilder ?? SvgPicture.asset(
-      svgPath,
-      height: iconSize??22.h,
-      width: iconSize??22.w,
-      fit: BoxFit.fill,
-      color: iconColor,
-      // colorFilter: ColorFilter.mode(Colors.blue, BlendMode.srcIn)
-    );
+  Widget _svgIcon() {
+    return iconBuilder ??
+        SvgPicture.asset(
+          svgPath,
+          height: iconSize ?? 22.h,
+          width: iconSize ?? 22.w,
+          fit: BoxFit.fill,
+          colorFilter: ColorFilter.mode(iconColor!, BlendMode.srcIn),
+        );
   }
 }
 

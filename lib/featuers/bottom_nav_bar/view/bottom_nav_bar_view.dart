@@ -41,10 +41,10 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
   @override
   void initState() {
     super.initState();
-    if(instance<AppPreferences>().getToken().isNotEmpty){
-      if(userRole == UserRole.seller){
+    if (instance<AppPreferences>().getToken().isNotEmpty) {
+      if (userRole == UserRole.seller) {
         FirebaseMessaging.instance.subscribeToTopic("sellers");
-      }else{
+      } else {
         FirebaseMessaging.instance.subscribeToTopic("buyers");
       }
     }
@@ -61,23 +61,21 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
         decoration: BoxDecoration(
           color: Colors.white,
           border: Border(top: BorderSide(color: ColorManager.greyBorder)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
-            ),
-          ],
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08))],
         ),
         child: BottomNavigationBar(
           backgroundColor: ColorManager.white,
           elevation: 4,
           currentIndex: _selectedIndex,
           onTap: (index) {
-            if(
-            (index == 2 || (index == 1 && userRole == UserRole.seller)) && instance<AppPreferences>().getToken().isEmpty){
-              AppFunctions.showsToast(AppStrings.loginFirst.tr(), ColorManager.red, context);
-              context.push(AppRouters.login,extra: {
-                "pageIndex": index,
-              });
+            if ((index == 2 || (index == 1 && userRole == UserRole.seller)) &&
+                instance<AppPreferences>().getToken().isEmpty) {
+              AppFunctions.showsToast(
+                AppStrings.loginFirst.tr(),
+                ColorManager.red,
+                context,
+              );
+              context.push(AppRouters.login, extra: {"pageIndex": index});
               return;
             }
             setState(() {
@@ -87,101 +85,143 @@ class _BottomNavBarViewState extends State<BottomNavBarView> {
           type: BottomNavigationBarType.fixed,
           selectedItemColor: ColorManager.primary,
           unselectedItemColor: ColorManager.grey,
-          selectedLabelStyle: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w600),
-          unselectedLabelStyle: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w400),
+          selectedLabelStyle: TextStyle(
+            fontSize: 10.sp,
+            fontWeight: FontWeight.w600,
+          ),
+          unselectedLabelStyle: TextStyle(
+            fontSize: 10.sp,
+            fontWeight: FontWeight.w400,
+          ),
           items: [
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
                 IconAssets.home,
                 width: 20.w,
                 height: 20.h,
-                color: ColorManager.greyTextColor,
+                colorFilter: ColorFilter.mode(
+                  ColorManager.greyTextColor,
+                  BlendMode.srcIn,
+                ),
               ),
               activeIcon: SvgPicture.asset(
                 IconAssets.home,
                 width: 20.w,
                 height: 20.h,
-                color: ColorManager.primary,
+                colorFilter: ColorFilter.mode(
+                  ColorManager.primary,
+                  BlendMode.srcIn,
+                ),
               ),
               label: AppStrings.home.tr(),
             ),
-            if(userRole == UserRole.buyer)
+            if (userRole == UserRole.buyer)
               BottomNavigationBarItem(
                 icon: SvgPicture.asset(
                   IconAssets.brands,
                   width: 20.w,
                   height: 20.h,
-                  color: ColorManager.greyTextColor,
+                  colorFilter: ColorFilter.mode(
+                    ColorManager.greyTextColor,
+                    BlendMode.srcIn,
+                  ),
                 ),
                 activeIcon: SvgPicture.asset(
                   IconAssets.brands,
                   width: 20.w,
                   height: 20.h,
-                  color: ColorManager.primary,
+                  colorFilter: ColorFilter.mode(
+                    ColorManager.primary,
+                    BlendMode.srcIn,
+                  ),
                 ),
                 label: AppStrings.brands.tr(),
               ),
-            if(userRole == UserRole.buyer)
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                IconAssets.auctions,
-                width: 20.w,
-                height: 20.h,
-                color: ColorManager.greyTextColor,
+            if (userRole == UserRole.buyer)
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  IconAssets.auctions,
+                  width: 20.w,
+                  height: 20.h,
+                  colorFilter: ColorFilter.mode(
+                    ColorManager.greyTextColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                activeIcon: SvgPicture.asset(
+                  IconAssets.auctions,
+                  width: 20.w,
+                  height: 20.h,
+                  colorFilter: ColorFilter.mode(
+                    ColorManager.primary,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                label: AppStrings.myAuctions.tr(),
               ),
-              activeIcon: SvgPicture.asset(
-                IconAssets.auctions,
-                width: 20.w,
-                height: 20.h,
-                color: ColorManager.primary,
+            if (userRole == UserRole.seller)
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  IconAssets.add,
+                  width: 20.w,
+                  height: 20.h,
+                  colorFilter: ColorFilter.mode(
+                    ColorManager.greyTextColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                activeIcon: SvgPicture.asset(
+                  IconAssets.add,
+                  width: 20.w,
+                  height: 20.h,
+                  colorFilter: ColorFilter.mode(
+                    ColorManager.primary,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                label: AppStrings.addAnnouncement.tr(),
               ),
-              label: AppStrings.myAuctions.tr(),
-            ),
-            if(userRole == UserRole.seller)
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                IconAssets.add,
-                width: 20.w,
-                height: 20.h,
-                color: ColorManager.greyTextColor,
+            if (userRole == UserRole.seller)
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  IconAssets.myAuctions,
+                  width: 18.w,
+                  height: 18.h,
+                  colorFilter: ColorFilter.mode(
+                    ColorManager.greyTextColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                activeIcon: SvgPicture.asset(
+                  IconAssets.myAuctions,
+                  width: 18.w,
+                  height: 18.h,
+                  colorFilter: ColorFilter.mode(
+                    ColorManager.primary,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                label: AppStrings.myAnnouncements.tr(),
               ),
-              activeIcon: SvgPicture.asset(
-                IconAssets.add,
-                width: 20.w,
-                height: 20.h,
-                color: ColorManager.primary,
-              ),
-              label: AppStrings.addAnnouncement.tr(),
-            ),
-            if(userRole == UserRole.seller)
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                IconAssets.myAuctions,
-                width: 18.w,
-                height: 18.h,
-                color: ColorManager.greyTextColor,
-              ),
-              activeIcon: SvgPicture.asset(
-                IconAssets.myAuctions,
-                width: 18.w,
-                height: 18.h,
-                color: ColorManager.primary,
-              ),
-              label: AppStrings.myAnnouncements.tr(),
-            ),
 
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
                 IconAssets.profile,
                 width: 20.w,
                 height: 20.h,
-                color: ColorManager.greyTextColor,
+                colorFilter: ColorFilter.mode(
+                  ColorManager.greyTextColor,
+                  BlendMode.srcIn,
+                ),
               ),
               activeIcon: SvgPicture.asset(
                 IconAssets.profile,
                 width: 20.w,
                 height: 20.h,
-                color: ColorManager.primary,
+                colorFilter: ColorFilter.mode(
+                  ColorManager.primary,
+                  BlendMode.srcIn,
+                ),
               ),
               label: AppStrings.profile.tr(),
             ),

@@ -162,26 +162,31 @@ class _DefaultFormFieldState extends State<DefaultFormField> {
           ),
         if (widget.title != null) SizedBox(height: 8.h),
         Directionality(
-          textDirection: widget.textDirection ?? (language == "en" ? TextDirection.ltr : TextDirection.rtl),
+          textDirection:
+              widget.textDirection ??
+              (language == "en" ? TextDirection.ltr : TextDirection.rtl),
           child: Container(
             height: widget.height,
             decoration: BoxDecoration(
               boxShadow: [
-                if(widget.withElevation)
-                BoxShadow(
-                  color: ColorManager.greyBorder.withValues(alpha: 0.3),
-                  blurRadius: 5.r,
-                  spreadRadius: 3.r,
-                ),
+                if (widget.withElevation)
+                  BoxShadow(
+                    color: ColorManager.greyBorder.withValues(alpha: 0.3),
+                    blurRadius: 5.r,
+                    spreadRadius: 3.r,
+                  ),
               ],
             ),
             child: TextFormField(
               readOnly: widget.readOnly,
-              textAlign: widget.textAlign??(language == 'en' ? TextAlign.left : TextAlign.right),
+              textAlign:
+                  widget.textAlign ??
+                  (language == 'en' ? TextAlign.left : TextAlign.right),
               focusNode: _focusNode,
               autofocus: widget.autofocus,
               enableInteractiveSelection: !widget.readOnly,
-              maxLengthEnforcement: MaxLengthEnforcement.truncateAfterCompositionEnds,
+              maxLengthEnforcement:
+                  MaxLengthEnforcement.truncateAfterCompositionEnds,
               maxLength: widget.maxLength,
               onTap: widget.onTap,
               enabled: widget.enabled,
@@ -258,9 +263,13 @@ class _DefaultFormFieldState extends State<DefaultFormField> {
                             _prefixSetState = setState;
                             return SvgPicture.asset(
                               widget.prefixIconPath ?? '',
-                              color: widget.prefixIconPath != IconAssets.search
+                              colorFilter:
+                                  widget.prefixIconPath != IconAssets.search
                                   ? null
-                                  : _prefixColor,
+                                  : ColorFilter.mode(
+                                      _prefixColor!,
+                                      BlendMode.srcIn,
+                                    ),
                               fit: BoxFit.none,
                             );
                           },
@@ -290,25 +299,27 @@ class _DefaultFormFieldState extends State<DefaultFormField> {
                           fit: BoxFit.contain,
                         ),
                       )
-                    : widget.controller.text.isNotEmpty &&
-                    widget.withRemove
-                    ?
-                InkWell(
-                  onTap: () {
-                    widget.controller.clear();
-                    if (widget.onRemove != null) widget.onRemove!.call();
-                    if (widget.onChanged != null) widget.onChanged!.call('');
-                    setState(() {});
-                  },
-                  child: Icon(
-                    Icons.close_rounded,
-                    size: 22.r,
-                    color: ColorManager.grey,
-                  ),
-                ) :
-                widget.suffixIcon,
+                    : widget.controller.text.isNotEmpty && widget.withRemove
+                    ? InkWell(
+                        onTap: () {
+                          widget.controller.clear();
+                          if (widget.onRemove != null) widget.onRemove!.call();
+                          if (widget.onChanged != null) {
+                            widget.onChanged!.call('');
+                          }
+                          setState(() {});
+                        },
+                        child: Icon(
+                          Icons.close_rounded,
+                          size: 22.r,
+                          color: ColorManager.grey,
+                        ),
+                      )
+                    : widget.suffixIcon,
                 hintText: widget.hintText,
-                hintTextDirection: widget.hintTextDirection ?? (language == "en" ? TextDirection.ltr : TextDirection.rtl),
+                hintTextDirection:
+                    widget.hintTextDirection ??
+                    (language == "en" ? TextDirection.ltr : TextDirection.rtl),
                 hintStyle:
                     widget.hintStyle ??
                     getRegularStyle(fontSize: 12.sp, color: ColorManager.grey),

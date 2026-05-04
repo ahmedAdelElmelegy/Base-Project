@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -9,7 +8,7 @@ class CountdownPage extends StatefulWidget {
   const CountdownPage({super.key, required this.startMinutes, this.id});
 
   @override
-  _CountdownPageState createState() => _CountdownPageState();
+  State<CountdownPage> createState() => _CountdownPageState();
 }
 
 class _CountdownPageState extends State<CountdownPage>
@@ -42,7 +41,6 @@ class _CountdownPageState extends State<CountdownPage>
 
     _controller.reverse(from: 1.0);
   }
-
 
   @override
   void dispose() {

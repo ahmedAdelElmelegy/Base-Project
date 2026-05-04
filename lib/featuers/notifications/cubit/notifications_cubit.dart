@@ -7,27 +7,26 @@ import 'package:base_project/common/network/end_points.dart';
 import 'package:base_project/common/network/failure.dart';
 import 'package:base_project/featuers/notifications/models/notifications_model.dart';
 
-
 class NotificationsCubit extends Cubit<BaseState<NotificationModel>> {
-  NotificationsCubit()
-      : super(const BaseState<NotificationModel>()) {
-    _paginationHandler = PaginationHandler<NotificationModel, NotificationsCubit>(
-      bloc: this,
+  NotificationsCubit() : super(const BaseState<NotificationModel>()) {
+    _paginationHandler = PaginationHandler<NotificationModel>(
+      onEmit: emit,
+      getState: () => state,
       pageSize: 10,
     );
   }
 
-  late final PaginationHandler<NotificationModel, NotificationsCubit> _paginationHandler;
+  late final PaginationHandler<NotificationModel> _paginationHandler;
 
   Future<void> loadFirstNotificationsPage() async {
     await _paginationHandler.loadFirstPage(
-          (page, limit, [params]) => getNotifications(),
+      (page, limit, [params]) => getNotifications(),
     );
   }
 
   Future<void> loadMoreNotificationsPage() async {
     await _paginationHandler.fetchData(
-          (page, limit, [params]) => getNotifications(),
+      (page, limit, [params]) => getNotifications(),
     );
   }
 
@@ -37,8 +36,8 @@ class NotificationsCubit extends Cubit<BaseState<NotificationModel>> {
       fromJson: NotificationsModel.fromJson,
     );
     return response.fold(
-          (failure)=> Left(failure),
-          (success)=> Right(success.notifications),
+      (failure) => Left(failure),
+      (success) => Right(success.notifications),
     );
   }
 }

@@ -211,7 +211,7 @@ class AppStrings {
   static const String addMoreAnswers = "addMoreAnswers";
   static const String addMoreQuestions = "addMoreQuestions";
   static const String cantDelete = "cantDelete";
-  static const String NEW = "NEW";
+  static const String new_ = "new";
   static const String existFromResources = "existFromResources";
 
   // add homework page

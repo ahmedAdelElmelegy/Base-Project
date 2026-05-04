@@ -65,40 +65,48 @@ class _SignUpViewState extends State<SignUpView> {
   @override
   void initState() {
     super.initState();
-    if(widget.isBuyer) _userRole = UserRole.buyer;
+    if (widget.isBuyer) _userRole = UserRole.buyer;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: DefaultAppBar(height: 0,),
+      appBar: DefaultAppBar(height: 0),
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              ColorManager.white,
-              ColorManager.bg,
-            ],
+            colors: [ColorManager.white, ColorManager.bg],
           ),
         ),
         child: Form(
           key: _formKey,
           child: ListView(
-            padding: EdgeInsets.fromLTRB(14.w, MediaQuery.sizeOf(context).height * .02, 14.w, 16.h),
+            padding: EdgeInsets.fromLTRB(
+              14.w,
+              MediaQuery.sizeOf(context).height * .02,
+              14.w,
+              16.h,
+            ),
             children: [
               _image(),
               SizedBox(height: 14.h),
               Text(
                 AppStrings.signup.tr(),
-                style: getBoldStyle(fontSize: 18.sp, color: ColorManager.textColor),
+                style: getBoldStyle(
+                  fontSize: 18.sp,
+                  color: ColorManager.textColor,
+                ),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 4.h),
               Text(
                 AppStrings.enterEmailAndPass.tr(),
-                style: getRegularStyle(fontSize: 12.sp, color: ColorManager.greyTextColor),
+                style: getRegularStyle(
+                  fontSize: 12.sp,
+                  color: ColorManager.greyTextColor,
+                ),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 15.h),
@@ -112,9 +120,7 @@ class _SignUpViewState extends State<SignUpView> {
                 hintText: AppStrings.fullName.tr(),
                 title: AppStrings.fullName.tr(),
               ),
-              SizedBox(
-                height: 12.h,
-              ),
+              SizedBox(height: 12.h),
               DefaultFormField(
                 noBorder: false,
                 controller: _emailController,
@@ -123,9 +129,7 @@ class _SignUpViewState extends State<SignUpView> {
                 hintText: AppStrings.emailAddress.tr(),
                 title: AppStrings.emailAddress.tr(),
               ),
-              SizedBox(
-                height: 12.h,
-              ),
+              SizedBox(height: 12.h),
               DefaultFormField(
                 noBorder: false,
                 controller: _phoneController,
@@ -145,13 +149,14 @@ class _SignUpViewState extends State<SignUpView> {
                   showCountryOnly: false,
                   showOnlyCountryWhenClosed: false,
                   alignLeft: false,
-                  dialogTextStyle: getBoldStyle(fontSize: 13.sp, color: ColorManager.black),
+                  dialogTextStyle: getBoldStyle(
+                    fontSize: 13.sp,
+                    color: ColorManager.black,
+                  ),
                   showDropDownButton: true,
                 ),
               ),
-              SizedBox(
-                height: 12.h,
-              ),
+              SizedBox(height: 12.h),
               // _countriesAndCitiesWidget(),
               // SizedBox(
               //   height: 16.h,
@@ -166,9 +171,7 @@ class _SignUpViewState extends State<SignUpView> {
                 title: AppStrings.password.tr(),
                 obscureText: true,
               ),
-              SizedBox(
-                height: 12.h,
-              ),
+              SizedBox(height: 12.h),
               DefaultFormField(
                 noBorder: false,
                 controller: _confirmPasswordController,
@@ -179,17 +182,11 @@ class _SignUpViewState extends State<SignUpView> {
                 title: AppStrings.confirmPassword.tr(),
                 obscureText: true,
               ),
-              SizedBox(
-                height: 10.h,
-              ),
+              SizedBox(height: 10.h),
               _terms(),
-              SizedBox(
-                height: 30.h,
-              ),
+              SizedBox(height: 30.h),
               _signupButton(context),
-              SizedBox(
-                height: 20.h,
-              ),
+              SizedBox(height: 20.h),
               _loginWidget(),
             ],
           ),
@@ -211,53 +208,68 @@ class _SignUpViewState extends State<SignUpView> {
   }
 
   StatefulBuilder _chooseUserType() {
-    return StatefulBuilder(builder: (context, setState) {
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Expanded(
-            child: DefaultRadioButton(
-              selected: _userRole == UserRole.buyer,
-              title: AppStrings.buyer.tr(),
-              onTap: () {
-
-                _userRole = UserRole.buyer;
-                setState((){});
-              },
-              containerBorderColor: ColorManager.greyBorder,
-              backgroundColor: _userRole == UserRole.buyer ? ColorManager.primary : ColorManager.white,
-              borderColor:  _userRole == UserRole.buyer ? ColorManager.white : ColorManager.grey,
-              fillColor: _userRole == UserRole.buyer ? ColorManager.white : null,
-              titleStyle: getRegularStyle(
-                fontSize: 14.sp,
-                color: _userRole == UserRole.buyer ? ColorManager.white : ColorManager.black,
+    return StatefulBuilder(
+      builder: (context, setState) {
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Expanded(
+              child: DefaultRadioButton(
+                selected: _userRole == UserRole.buyer,
+                title: AppStrings.buyer.tr(),
+                onTap: () {
+                  _userRole = UserRole.buyer;
+                  setState(() {});
+                },
+                containerBorderColor: ColorManager.greyBorder,
+                backgroundColor: _userRole == UserRole.buyer
+                    ? ColorManager.primary
+                    : ColorManager.white,
+                borderColor: _userRole == UserRole.buyer
+                    ? ColorManager.white
+                    : ColorManager.grey,
+                fillColor: _userRole == UserRole.buyer
+                    ? ColorManager.white
+                    : null,
+                titleStyle: getRegularStyle(
+                  fontSize: 14.sp,
+                  color: _userRole == UserRole.buyer
+                      ? ColorManager.white
+                      : ColorManager.black,
+                ),
               ),
             ),
-          ),
-          SizedBox(
-            width: 15.w,
-          ),
-          Expanded(
-            child: DefaultRadioButton(
-              selected: _userRole == UserRole.seller,
-              title: AppStrings.seller.tr(),
-              onTap: () {
-                _userRole = UserRole.seller;
-                setState(() {});
-              },
-              containerBorderColor: ColorManager.greyBorder,
-              backgroundColor: _userRole == UserRole.seller ? ColorManager.primary : ColorManager.white,
-              borderColor: _userRole == UserRole.seller ? ColorManager.white : ColorManager.grey,
-              fillColor: _userRole == UserRole.seller ? ColorManager.white : null,
-              titleStyle: getRegularStyle(
-                fontSize: 14.sp,
-                color: _userRole == UserRole.seller ? ColorManager.white : ColorManager.black,
+            SizedBox(width: 15.w),
+            Expanded(
+              child: DefaultRadioButton(
+                selected: _userRole == UserRole.seller,
+                title: AppStrings.seller.tr(),
+                onTap: () {
+                  _userRole = UserRole.seller;
+                  setState(() {});
+                },
+                containerBorderColor: ColorManager.greyBorder,
+                backgroundColor: _userRole == UserRole.seller
+                    ? ColorManager.primary
+                    : ColorManager.white,
+                borderColor: _userRole == UserRole.seller
+                    ? ColorManager.white
+                    : ColorManager.grey,
+                fillColor: _userRole == UserRole.seller
+                    ? ColorManager.white
+                    : null,
+                titleStyle: getRegularStyle(
+                  fontSize: 14.sp,
+                  color: _userRole == UserRole.seller
+                      ? ColorManager.white
+                      : ColorManager.black,
+                ),
               ),
             ),
-          ),
-        ],
-      );
-    });
+          ],
+        );
+      },
+    );
   }
 
   Widget _signupButton(BuildContext context) {
@@ -268,30 +280,43 @@ class _SignUpViewState extends State<SignUpView> {
         listener: (context, state) {
           if (state.status == Status.failure) {
             AppFunctions.showsToast(
-                state.errorMessage ?? '', ColorManager.red, context);
+              state.errorMessage ?? '',
+              ColorManager.red,
+              context,
+            );
           }
           if (state.status == Status.success) {
-            context.go(AppRouters.verifyOtp, extra: {
-              'phone': (state.data?.user?.phone??''),
-              'isForgetPassword': false,
-            });
+            context.go(
+              AppRouters.verifyOtp,
+              extra: {
+                'phone': (state.data?.user?.phone ?? ''),
+                'isForgetPassword': false,
+              },
+            );
           }
         },
         builder: (context, state) {
           return DefaultButtonWidget(
             onPressed: () {
-              if(_userRole == null) AppFunctions.showsToast(AppStrings.chooseUserType.tr(), ColorManager.red, context);
-              if ((_formKey.currentState?.validate() ?? false) && (_userRole != null)) {
+              if (_userRole == null) {
+                AppFunctions.showsToast(
+                  AppStrings.chooseUserType.tr(),
+                  ColorManager.red,
+                  context,
+                );
+              }
+              if ((_formKey.currentState?.validate() ?? false) &&
+                  (_userRole != null)) {
                 context.read<SignupCubit>().signup(
-                    name: _fullNameController.text.trim(),
-                    email: _emailController.text.trim(),
-                    phone: _countryCode + _phoneController.text.trim(),
-                    password: _passwordController.text.trim(),
-                    passwordConfirmation: _confirmPasswordController.text.trim(),
-                    imagePath: _selectedImagePath,
-                    cityId: _selectedCity?.id,
-                    countryId: _selectedCountry?.id,
-                    userRole: _userRole!,
+                  name: _fullNameController.text.trim(),
+                  email: _emailController.text.trim(),
+                  phone: _countryCode + _phoneController.text.trim(),
+                  password: _passwordController.text.trim(),
+                  passwordConfirmation: _confirmPasswordController.text.trim(),
+                  imagePath: _selectedImagePath,
+                  cityId: _selectedCity?.id,
+                  countryId: _selectedCountry?.id,
+                  userRole: _userRole!,
                 );
               }
             },
@@ -313,17 +338,17 @@ class _SignUpViewState extends State<SignUpView> {
           AppStrings.alreadyHaveAccount.tr(),
           style: getLightStyle(fontSize: 12.sp, color: ColorManager.textColor),
         ),
-        SizedBox(
-          width: 3.w,
-        ),
+        SizedBox(width: 3.w),
         InkWell(
           onTap: () {
             context.push(AppRouters.login);
           },
           child: Text(
             AppStrings.login.tr(),
-            style:
-                getSemiBoldStyle(fontSize: 13.sp, color: ColorManager.primary),
+            style: getSemiBoldStyle(
+              fontSize: 13.sp,
+              color: ColorManager.primary,
+            ),
           ),
         ),
       ],
@@ -337,9 +362,7 @@ class _SignUpViewState extends State<SignUpView> {
           AppStrings.byCreatingAccountYouAgreeWith.tr(),
           style: getLightStyle(fontSize: 10.sp, color: ColorManager.textColor),
         ),
-        SizedBox(
-          width: 3.w,
-        ),
+        SizedBox(width: 3.w),
         InkWell(
           onTap: () {
             // AppFunctions.navigateTo(
@@ -354,10 +377,9 @@ class _SignUpViewState extends State<SignUpView> {
     );
   }
 
-  _countriesAndCitiesWidget() {
+  countriesAndCitiesWidget() {
     return BlocProvider(
-      create: (context) =>
-          CountriesCitiesCubit()..getCountriesCities(),
+      create: (context) => CountriesCitiesCubit()..getCountriesCities(),
       child: BlocBuilder<CountriesCitiesCubit, BaseState<CountriesCitiesModel>>(
         buildWhen: (previous, current) => previous.status != current.status,
         builder: (context, state) {
@@ -365,44 +387,43 @@ class _SignUpViewState extends State<SignUpView> {
               state.status == Status.initial) {
             return const CustomShimmerWidget();
           } else if (state.status == Status.success) {
-            return StatefulBuilder(builder: (context, setState) {
-              return Column(
-                children: [
-                  DefaultDropdownMenuWidget<CountryModel>(
-                    onSelected: (value) {
-                      setState(() {
-                        _selectedCountry = value;
-                        if (_selectedCity != null) _selectedCity = null;
-                      });
-                    },
-                    items: state.data?.data ?? [],
-                    hintText: AppStrings.selectCountry.tr(),
-                    selectedValue: _selectedCountry,
-                    title: AppStrings.country.tr(),
-                    optionTitle: (item) => item?.name ?? '',
-                    searchOptionTitle: (item) => item?.name ?? '',
-                  ),
-                  if (_selectedCountry != null)
-                    SizedBox(
-                      height: 10.h,
-                    ),
-                  if (_selectedCountry != null)
-                    DefaultDropdownMenuWidget<CityModel>(
+            return StatefulBuilder(
+              builder: (context, setState) {
+                return Column(
+                  children: [
+                    DefaultDropdownMenuWidget<CountryModel>(
                       onSelected: (value) {
                         setState(() {
-                          _selectedCity = value;
+                          _selectedCountry = value;
+                          if (_selectedCity != null) _selectedCity = null;
                         });
                       },
-                      items: _selectedCountry?.cities ?? [],
-                      title: AppStrings.city.tr(),
-                      hintText: AppStrings.selectCity.tr(),
-                      selectedValue: _selectedCity,
+                      items: state.data?.data ?? [],
+                      hintText: AppStrings.selectCountry.tr(),
+                      selectedValue: _selectedCountry,
+                      title: AppStrings.country.tr(),
                       optionTitle: (item) => item?.name ?? '',
                       searchOptionTitle: (item) => item?.name ?? '',
                     ),
-                ],
-              );
-            });
+                    if (_selectedCountry != null) SizedBox(height: 10.h),
+                    if (_selectedCountry != null)
+                      DefaultDropdownMenuWidget<CityModel>(
+                        onSelected: (value) {
+                          setState(() {
+                            _selectedCity = value;
+                          });
+                        },
+                        items: _selectedCountry?.cities ?? [],
+                        title: AppStrings.city.tr(),
+                        hintText: AppStrings.selectCity.tr(),
+                        selectedValue: _selectedCity,
+                        optionTitle: (item) => item?.name ?? '',
+                        searchOptionTitle: (item) => item?.name ?? '',
+                      ),
+                  ],
+                );
+              },
+            );
           } else {
             return InkWell(
               onTap: () =>
@@ -411,13 +432,8 @@ class _SignUpViewState extends State<SignUpView> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Expanded(child: Text(state.errorMessage!)),
-                  SizedBox(
-                    width: 5.w,
-                  ),
-                  const Icon(
-                    Icons.refresh,
-                    color: ColorManager.primary,
-                  ),
+                  SizedBox(width: 5.w),
+                  const Icon(Icons.refresh, color: ColorManager.primary),
                 ],
               ),
             );
@@ -426,5 +442,4 @@ class _SignUpViewState extends State<SignUpView> {
       ),
     );
   }
-
 }

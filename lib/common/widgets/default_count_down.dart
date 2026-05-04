@@ -8,7 +8,11 @@ class DefaultCountdownWidget extends StatefulWidget {
   final String? startTime;
   final bool isNormalText;
 
-  const DefaultCountdownWidget({super.key, this.startTime, this.isNormalText = false});
+  const DefaultCountdownWidget({
+    super.key,
+    this.startTime,
+    this.isNormalText = false,
+  });
 
   @override
   State<DefaultCountdownWidget> createState() => _DefaultCountdownWidgetState();
@@ -46,19 +50,14 @@ class _DefaultCountdownWidgetState extends State<DefaultCountdownWidget> {
       return Duration.zero;
     }
 
-    return Duration(
-      hours: hours,
-      minutes: minutes,
-      seconds: seconds,
-    );
+    return Duration(hours: hours, minutes: minutes, seconds: seconds);
   }
-
 
   @override
   void initState() {
     super.initState();
-    print(widget.isNormalText);
-    if(!widget.isNormalText) {
+    debugPrint(widget.isNormalText.toString());
+    if (!widget.isNormalText) {
       duration = safeParseDuration(widget.startTime);
       startTimer();
     }
@@ -94,7 +93,7 @@ class _DefaultCountdownWidgetState extends State<DefaultCountdownWidget> {
   @override
   Widget build(BuildContext context) {
     return Text(
-      widget.isNormalText ? (widget.startTime??'') : formatDuration(duration),
+      widget.isNormalText ? (widget.startTime ?? '') : formatDuration(duration),
       style: TextStyle(
         fontSize: widget.isNormalText ? 20.sp : 30.sp,
         color: ColorManager.primary,

@@ -35,36 +35,53 @@ class DigitalPaymentViewState extends State<DigitalPaymentView> {
   }
 
   void _initData() async {
-    browser = MyInAppBrowser(context,widget.pageIndex);
-    if(Platform.isAndroid){
+    browser = MyInAppBrowser(context, widget.pageIndex);
+    if (Platform.isAndroid) {
       await InAppWebViewController.setWebContentsDebuggingEnabled(true);
-      bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
-      bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
+      bool swAvailable = await WebViewFeature.isFeatureSupported(
+        WebViewFeature.SERVICE_WORKER_BASIC_USAGE,
+      );
+      bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(
+        WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST,
+      );
       if (swAvailable && swInterceptAvailable) {
-        ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
-        await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
-          shouldInterceptRequest: (request) async {
-            if (kDebugMode) {
-              print(request);
-            }
-            return null;
-          },
-        ));
+        ServiceWorkerController serviceWorkerController =
+            ServiceWorkerController.instance();
+        await serviceWorkerController.setServiceWorkerClient(
+          ServiceWorkerClient(
+            shouldInterceptRequest: (request) async {
+              if (kDebugMode) {
+                print(request);
+              }
+              return null;
+            },
+          ),
+        );
       }
     }
     await browser.openUrlRequest(
-        urlRequest: URLRequest(url: WebUri(selectedUrl??'')),
-        settings: InAppBrowserClassSettings(
-            webViewSettings: InAppWebViewSettings(useShouldOverrideUrlLoading: true, useOnLoadResource: true),
-            browserSettings: InAppBrowserSettings(hideUrlBar: true, hideToolbarTop: Platform.isAndroid)));
+      urlRequest: URLRequest(url: WebUri(selectedUrl ?? '')),
+      settings: InAppBrowserClassSettings(
+        webViewSettings: InAppWebViewSettings(
+          useShouldOverrideUrlLoading: true,
+          useOnLoadResource: true,
+        ),
+        browserSettings: InAppBrowserSettings(
+          hideUrlBar: true,
+          hideToolbarTop: Platform.isAndroid,
+        ),
+      ),
+    );
   }
-
-
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(canPop: false,
-      onPopInvoked: (val) => _exitApp(context),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        _exitApp(context);
+      },
       child: const Scaffold(),
     );
   }
@@ -74,22 +91,29 @@ class DigitalPaymentViewState extends State<DigitalPaymentView> {
       controllerGlobal.goBack();
       return Future.value(false);
     } else {
-      context.pop();
+      if (context.mounted) {
+        context.pop();
+      }
       // context.go(AppRouters.btmNav);
-      AppFunctions.showsToast(AppStrings.paymentCanceled.tr(), ColorManager.red, context);
+      if (context.mounted) {
+        AppFunctions.showsToast(
+          AppStrings.paymentCanceled.tr(),
+          ColorManager.red,
+          context,
+        );
+      }
       return Future.value(true);
     }
   }
 }
 
-
-
 class MyInAppBrowser extends InAppBrowser {
-
   final BuildContext context;
   final int pageIndex;
 
-  MyInAppBrowser(this.context, this.pageIndex, {
+  MyInAppBrowser(
+    this.context,
+    this.pageIndex, {
     super.windowId,
     super.initialUserScripts,
   });
@@ -140,10 +164,14 @@ class MyInAppBrowser extends InAppBrowser {
 
   @override
   void onExit() {
-    if(_canRedirect) {
+    if (_canRedirect) {
       context.pop();
       // context.go(AppRouters.btmNav);
-      AppFunctions.showsToast(AppStrings.paymentFailed.tr(), ColorManager.red, context);
+      AppFunctions.showsToast(
+        AppStrings.paymentFailed.tr(),
+        ColorManager.red,
+        context,
+      );
     }
 
     if (kDebugMode) {
@@ -152,7 +180,9 @@ class MyInAppBrowser extends InAppBrowser {
   }
 
   @override
-  Future<NavigationActionPolicy> shouldOverrideUrlLoading(navigationAction) async {
+  Future<NavigationActionPolicy> shouldOverrideUrlLoading(
+    navigationAction,
+  ) async {
     if (kDebugMode) {
       print("\n\nOverride ${navigationAction.request.url}\n\n");
     }
@@ -160,8 +190,7 @@ class MyInAppBrowser extends InAppBrowser {
   }
 
   @override
-  void onLoadResource(resource) {
-  }
+  void onLoadResource(resource) {}
 
   @override
   void onConsoleMessage(consoleMessage) {
@@ -175,38 +204,67 @@ class MyInAppBrowser extends InAppBrowser {
   }
 
   void _pageRedirect(String url) {
-    print("url ===========> $url");
-    if(_canRedirect) {
-      bool isSuccess = url.contains('success=true') && url.contains("https://auctionmycar.online/");
-      bool isFailed = url.contains('success=false') && url.contains("https://auctionmycar.online/");
-      bool isCancel = url.contains('status=cancel') && url.contains("https://auctionmycar.online/");
-      if(isSuccess || isFailed || isCancel) {
+    debugPrint("url ===========> $url");
+    if (_canRedirect) {
+      bool isSuccess =
+          url.contains('success=true') &&
+          url.contains("https://auctionmycar.online/");
+      bool isFailed =
+          url.contains('success=false') &&
+          url.contains("https://auctionmycar.online/");
+      bool isCancel =
+          url.contains('status=cancel') &&
+          url.contains("https://auctionmycar.online/");
+      if (isSuccess || isFailed || isCancel) {
         _canRedirect = false;
         Future.delayed(const Duration(milliseconds: 500), () {
-          if(isSuccess){
+          if (isSuccess) {
             // context.go(AppRouters.btmNav,
             //   extra: {
             //   "pageIndex": pageIndex,
             //   "refreshKey": UniqueKey(),
             //   },
             // );
-            context.pop();
-            context.pop();
-            AppFunctions.showsToast(AppStrings.paymentSuccess.tr(), ColorManager.successGreen, context);
-          }else if(isCancel) {
-            context.pop();
-            context.pop();
-            AppFunctions.showsToast(AppStrings.paymentCanceled.tr(), ColorManager.red, context);
-          }else{
-            context.pop();
-            context.pop();
-            AppFunctions.showsToast(AppStrings.paymentFailed.tr(), ColorManager.red, context);
+
+            if (context.mounted) {
+              context.pop();
+              context.pop();
+            }
+            if (context.mounted) {
+              AppFunctions.showsToast(
+                AppStrings.paymentSuccess.tr(),
+                ColorManager.successGreen,
+                context,
+              );
+            }
+          } else if (isCancel) {
+            if (context.mounted) {
+              context.pop();
+              context.pop();
+            }
+            if (context.mounted) {
+              AppFunctions.showsToast(
+                AppStrings.paymentCanceled.tr(),
+                ColorManager.red,
+                context,
+              );
+            }
+          } else {
+            if (context.mounted) {
+              context.pop();
+              context.pop();
+            }
+            if (context.mounted) {
+              AppFunctions.showsToast(
+                AppStrings.paymentFailed.tr(),
+                ColorManager.red,
+                context,
+              );
+            }
           }
           close();
         });
-
       }
     }
-
   }
 }

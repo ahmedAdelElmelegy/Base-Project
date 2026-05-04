@@ -40,7 +40,7 @@ class _ProfileViewState extends State<ProfileView> {
           physics: const BouncingScrollPhysics(),
           slivers: [
             _buildHeader(),
-              SliverToBoxAdapter(
+            SliverToBoxAdapter(
               child: Column(
                 children: [
                   SizedBox(height: 10.h),
@@ -57,13 +57,12 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
-  Widget _buildHeader()
-  {
+  Widget _buildHeader() {
     return SliverAppBar(
       floating: false,
       pinned: true,
       elevation: 0,
-      expandedHeight: MediaQuery.sizeOf(context).height*.1,
+      expandedHeight: MediaQuery.sizeOf(context).height * .1,
       backgroundColor: Colors.transparent,
       automaticallyImplyLeading: false,
       flexibleSpace: FlexibleSpaceBar(
@@ -82,9 +81,9 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
-  Widget _header(){
+  Widget _header() {
     return Padding(
-      padding: EdgeInsets.only(top: MediaQuery.sizeOf(context).height*.04),
+      padding: EdgeInsets.only(top: MediaQuery.sizeOf(context).height * .04),
       child: Stack(
         alignment: AlignmentDirectional.centerStart,
         clipBehavior: Clip.none,
@@ -95,7 +94,7 @@ class _ProfileViewState extends State<ProfileView> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _hello(),
-                SizedBox(width: 5.w,),
+                SizedBox(width: 5.w),
                 _editButton(),
               ],
             ),
@@ -118,7 +117,7 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
-  Widget _logo(){
+  Widget _logo() {
     final userImage = instance<AppPreferences>().getUserImage();
 
     return Container(
@@ -138,17 +137,13 @@ class _ProfileViewState extends State<ProfileView> {
             ? null
             : NetworkImage(userImage) as ImageProvider,
         child: userImage == null
-            ? Image.asset(
-          ImageAssets.logo,
-          width: 34.w,
-          height: 34.w,
-        )
+            ? Image.asset(ImageAssets.logo, width: 34.w, height: 34.w)
             : null,
       ),
     );
   }
 
-  Widget _hello(){
+  Widget _hello() {
     return Container(
       alignment: Alignment.center,
       padding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 4.h),
@@ -170,15 +165,12 @@ class _ProfileViewState extends State<ProfileView> {
       ),
       child: Text(
         "${AppStrings.hello.tr()} ... ${instance<AppPreferences>().getUserName()}",
-        style: getBoldStyle(
-          fontSize: 12.sp,
-          color: ColorManager.white,
-        ),
+        style: getBoldStyle(fontSize: 12.sp, color: ColorManager.white),
       ),
     );
   }
 
-  Widget _editButton(){
+  Widget _editButton() {
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -203,17 +195,12 @@ class _ProfileViewState extends State<ProfileView> {
             width: 1,
           ),
         ),
-        child: Icon(
-          Icons.edit_rounded,
-          color: ColorManager.white,
-          size: 14.r,
-        ),
+        child: Icon(Icons.edit_rounded, color: ColorManager.white, size: 14.r),
       ),
     );
   }
 
-  Widget _buildMenuGrid()
-  {
+  Widget _buildMenuGrid() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Column(
@@ -287,14 +274,13 @@ class _ProfileViewState extends State<ProfileView> {
     String? subtitle,
     required Color color,
     required VoidCallback onTap,
-  })
-  {
+  }) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14.r),
-          child: Container(
+        child: Container(
           padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.h),
           decoration: BoxDecoration(
             color: ColorManager.white.withValues(alpha: 0.7),
@@ -337,10 +323,7 @@ class _ProfileViewState extends State<ProfileView> {
                     icon,
                     width: 18.w,
                     height: 18.w,
-                    colorFilter: ColorFilter.mode(
-                      color,
-                      BlendMode.srcIn,
-                    ),
+                    colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
                   ),
                 ),
               ),
@@ -381,8 +364,7 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
-  Widget _buildBottomActions()
-  {
+  Widget _buildBottomActions() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Column(
@@ -391,10 +373,8 @@ class _ProfileViewState extends State<ProfileView> {
             listener: (context, state) async {
               if (state.status == Status.success) {
                 await instance<AppPreferences>().logout();
-                if (mounted) {
-                  context.go(AppRouters.login,extra: {
-                    "pageIndex": 3
-                  });
+                if (context.mounted) {
+                  context.go(AppRouters.login, extra: {"pageIndex": 3});
                 }
               } else if (state.status == Status.failure &&
                   state.errorMessage != null) {
@@ -406,7 +386,9 @@ class _ProfileViewState extends State<ProfileView> {
               }
             },
             builder: (context, state) {
-              final isLoggedIn = instance<AppPreferences>().getToken().isNotEmpty;
+              final isLoggedIn = instance<AppPreferences>()
+                  .getToken()
+                  .isNotEmpty;
               return _buildActionButton(
                 icon: IconAssets.logout,
                 title: isLoggedIn
@@ -418,9 +400,7 @@ class _ProfileViewState extends State<ProfileView> {
                   if (isLoggedIn) {
                     context.read<LogoutCubit>().logout();
                   } else {
-                    context.push(AppRouters.login,extra: {
-                      "pageIndex": 3,
-                    });
+                    context.push(AppRouters.login, extra: {"pageIndex": 3});
                   }
                 },
               );
@@ -435,8 +415,7 @@ class _ProfileViewState extends State<ProfileView> {
                   // if (mounted) {
                   //   context.go(AppRouters.login);
                   // }
-                }
-                else if (state.status == Status.failure &&
+                } else if (state.status == Status.failure &&
                     state.errorMessage != null) {
                   // AppFunctions.showsToast(
                   //   state.errorMessage!,
@@ -479,8 +458,7 @@ class _ProfileViewState extends State<ProfileView> {
     required Color color,
     required VoidCallback onTap,
     bool isLoading = false,
-  })
-  {
+  }) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -492,10 +470,7 @@ class _ProfileViewState extends State<ProfileView> {
           decoration: BoxDecoration(
             color: ColorManager.white.withValues(alpha: 0.7),
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(
-              color: color.withValues(alpha: 0.2),
-              width: 1,
-            ),
+            border: Border.all(color: color.withValues(alpha: 0.2), width: 1),
             boxShadow: [
               BoxShadow(
                 color: color.withValues(alpha: 0.12),
@@ -528,18 +503,12 @@ class _ProfileViewState extends State<ProfileView> {
                   icon,
                   width: 14.w,
                   height: 14.w,
-                  colorFilter: ColorFilter.mode(
-                    color,
-                    BlendMode.srcIn,
-                  ),
+                  colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
                 ),
               SizedBox(width: 7.w),
               Text(
                 title,
-                style: getBoldStyle(
-                  fontSize: 12.sp,
-                  color: color,
-                ),
+                style: getBoldStyle(fontSize: 12.sp, color: color),
               ),
             ],
           ),

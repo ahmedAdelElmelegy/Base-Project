@@ -90,7 +90,7 @@ extension DataSourceExtension on DataSource {
       case DataSource.badCertificate:
         return Failure(0, ResponseMessage.badCertificate);
       case DataSource.connectionError:
-        return Failure(0, ResponseMessage.badCertificate);
+        return Failure(0, ResponseMessage.noInternetConnection);
     }
   }
 }

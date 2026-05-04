@@ -39,7 +39,7 @@ class _VerifyOtpViewState extends State<VerifyOtpView> {
   final TextEditingController _pinController = TextEditingController();
   late VerifyOtpCubit _verifyOtpCubit;
   late ResendOtpCubit _resendOtpCubit;
-  String _otp = '';
+  String otp = '';
 
   int _remainingSeconds = _resendCooldownSeconds;
   Timer? _countdownTimer;
@@ -211,7 +211,7 @@ class _VerifyOtpViewState extends State<VerifyOtpView> {
         validator: (value) =>
             (value?.isEmpty ?? true) ? AppStrings.textFieldError.tr() : null,
         onCompleted: (code) {
-          _otp = code;
+          otp = code;
           _verifyOtpCubit.verifyOtp(
             widget.phone,
             code,
